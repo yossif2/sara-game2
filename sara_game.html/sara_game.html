@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌟 لعبة سارة وائل عبد العزيز 🌟</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a2e;
+            min-height: 100vh;
+            color: white;
+        }
+        
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        
+        #startScreen {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: radial-gradient(ellipse at center, #1a1a4e 0%, #0a0a2e 70%);
+        }
+        
+        .start-photo-wrap {
+            position: relative;
+            margin-bottom: 30px;
+        }
+        
+        .start-photo {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b9d, #c44dff, #ffd700);
+            background-size: 300% 300%;
+            animation: gradientShift 4s ease infinite;
+            padding: 6px;
+            box-shadow: 0 0 60px rgba(196, 77, 255, 0.5), 0 0 120px rgba(255, 107, 157, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .start-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+        }
+        
+        @keyframes gradientShift {
+            0%,
+            100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+        
+        .orbit-ring {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            top: -30px;
+            left: -30px;
+            border: 2px dashed rgba(255, 215, 0, 0.3);
+            border-radius: 50%;
+            animation: spin 15s linear infinite;
+        }
+        
+        .orbit-ring::before,
+        .orbit-ring::after {
+            content: '✨';
+            position: absolute;
+            font-size: 24px;
+        }
+        
+        .orbit-ring::before {
+            top: -12px;
+            left: 50%;
+        }
+        
+        .orbit-ring::after {
+            bottom: -12px;
+            right: 50%;
+        }
+        
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .start-title {
+            font-size: 2.8em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d, #c44dff, #ffd700);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s ease infinite;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .start-subtitle {
+            color: #c4b5fd;
+            font-size: 1.1em;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        
+        .start-btn {
+            padding: 20px 80px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.8em;
+            font-weight: 900;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff6b9d, #c44dff);
+            color: white;
+            box-shadow: 0 10px 40px rgba(196, 77, 255, 0.5);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+                box-shadow: 0 10px 40px rgba(196, 77, 255, 0.5);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 15px 60px rgba(196, 77, 255, 0.7);
+            }
+        }
+        
+        .start-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%) rotate(45deg);
+            }
+            100% {
+                transform: translateX(100%) rotate(45deg);
+            }
+        }
+        
+        #gamesMenu {
+            display: none;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 30px 20px;
+            background: linear-gradient(135deg, #0a0a2e 0%, #1a1a4e 50%, #2d1b69 100%);
+        }
+        
+        .menu-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .menu-header h1 {
+            font-size: 2.2em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .menu-header p {
+            color: #c4b5fd;
+            font-size: 1.1em;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .game-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .game-icon {
+            font-size: 4em;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .game-card h3 {
+            font-size: 1.5em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+        
+        .game-card p {
+            color: #c4b5fd;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+        
+        .game-progress {
+            background: rgba(255, 255, 255, 0.1);
+            height: 10px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .game-progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.5s;
+        }
+        
+        .game-level-text {
+            color: #ffd700;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+        
+        .card-memory {
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+        
+        .card-memory .game-progress-fill {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+        
+        .card-quiz {
+            border-color: rgba(245, 87, 108, 0.3);
+        }
+        
+        .card-quiz .game-progress-fill {
+            background: linear-gradient(90deg, #f093fb, #f5576c);
+        }
+        
+        .card-puzzle {
+            border-color: rgba(79, 172, 254, 0.3);
+        }
+        
+        .card-puzzle .game-progress-fill {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+        }
+        
+        .card-catch {
+            border-color: rgba(67, 233, 123, 0.3);
+        }
+        
+        .card-catch .game-progress-fill {
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+        }
+        
+        .back-home-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .back-home-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .game-screen {
+            display: none;
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(135deg, #0a0a2e, #1a1a4e);
+        }
+        
+        .game-screen.active {
+            display: block;
+        }
+        
+        .game-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .stat-box {
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 16px;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 1em;
+        }
+        
+        .stat-box.score {
+            color: #ffd700;
+        }
+        
+        .stat-box.timer {
+            color: #ff6b9d;
+        }
+        
+        .stat-box.level {
+            color: #4facfe;
+        }
+        
+        .action-btn {
+            background: linear-gradient(135deg, #ff6b9d, #c44dff);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .action-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .game-info {
+            text-align: center;
+            color: #c4b5fd;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            max-width: 500px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 15px auto;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #43e97b, #38f9d7);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+        }
+        
+        .memory-grid {
+            display: grid;
+            gap: 10px;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 10px;
+        }
+        
+        .memory-card {
+            aspect-ratio: 1;
+            border-radius: 15px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s;
+        }
+        
+        .memory-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .memory-card.matched {
+            animation: matchPulse 0.6s ease;
+        }
+        
+        @keyframes matchPulse {
+            0%,
+            100% {
+                transform: rotateY(180deg) scale(1);
+            }
+            50% {
+                transform: rotateY(180deg) scale(1.15);
+            }
+        }
+        
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 15px;
+            backface-visibility: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #ffd700, #ff6b9d);
+            transform: rotateY(180deg);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .quiz-question-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 30px 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .quiz-question-box h2 {
+            color: white;
+            font-size: 1.4em;
+            line-height: 1.8;
+        }
+        
+        .quiz-options {
+            display: grid;
+            gap: 12px;
+        }
+        
+        .quiz-option {
+            padding: 18px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 1.1em;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .quiz-option:hover:not(.disabled) {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #c44dff;
+            transform: scale(1.02);
+        }
+        
+        .quiz-option.correct {
+            background: rgba(67, 233, 123, 0.3);
+            border-color: #43e97b;
+            animation: correctAnim 0.5s ease;
+        }
+        
+        .quiz-option.wrong {
+            background: rgba(255, 71, 87, 0.3);
+            border-color: #ff4757;
+            animation: shake 0.5s ease;
+        }
+        
+        .quiz-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        @keyframes correctAnim {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-10px);
+            }
+            75% {
+                transform: translateX(10px);
+            }
+        }
+        
+        .puzzle-grid {
+            display: grid;
+            gap: 8px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+        
+        .puzzle-tile {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 900;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .puzzle-tile:hover:not(.empty) {
+            transform: scale(1.05);
+        }
+        
+        .puzzle-tile.empty {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            cursor: default;
+        }
+        
+        .catch-area {
+            position: relative;
+            width: 100%;
+            max-width: 450px;
+            height: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            overflow: hidden;
+        }
+        
+        .catch-item {
+            position: absolute;
+            font-size: 2.5em;
+            cursor: pointer;
+            animation: fall linear;
+            user-select: none;
+            z-index: 5;
+        }
+        
+        @keyframes fall {
+            from {
+                top: -60px;
+            }
+            to {
+                top: 520px;
+            }
+        }
+        
+        .win-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 100;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+        
+        .win-overlay.active {
+            display: flex;
+        }
+        
+        .win-content {
+            text-align: center;
+            animation: winPop 0.6s ease;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        @keyframes winPop {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            60% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .win-emoji {
+            font-size: 100px;
+            animation: float 2s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+        
+        .win-text {
+            font-size: 2.2em;
+            font-weight: 900;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+        
+        .win-score {
+            color: #c4b5fd;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+        }
+        
+        .win-stars {
+            font-size: 2.5em;
+            margin-bottom: 25px;
+        }
+        
+        .win-btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            color: white;
+            margin: 5px;
+            transition: all 0.3s;
+        }
+        
+        .win-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .win-btn.primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        
+        .win-btn.secondary {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+        
+        .win-btn.tertiary {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+        
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            z-index: 101;
+            animation: confettiFall linear forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes confettiFall {
+            to {
+                top: 110vh;
+                transform: rotate(720deg);
+            }
+        }
+        
+        .combo-display {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5em;
+            font-weight: 900;
+            color: #ffd700;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+            z-index: 60;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        .combo-display.show {
+            animation: comboAnim 1s ease forwards;
+        }
+        
+        @keyframes comboAnim {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 0;
+            }
+            30% {
+                transform: translate(-50%, -50%) scale(1.3);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -80%) scale(1);
+                opacity: 0;
+            }
+        }
+        
+        .sound-toggle {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            font-size: 1.3em;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+        
+        .sound-toggle:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+        
+        .level-select-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 8px;
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .level-btn {
+            aspect-ratio: 1;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+        }
+        
+        .level-btn.completed {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+            border-color: #43e97b;
+            color: #0a0a2e;
+        }
+        
+        .level-btn.current {
+            background: linear-gradient(135deg, #ffd700, #ff6b9d);
+            border-color: #ffd700;
+            color: #0a0a2e;
+            animation: pulse 2s infinite;
+        }
+        
+        .level-btn.locked {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+        
+        .level-btn:hover:not(.locked) {
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 480px) {
+            .start-title {
+                font-size: 2em;
+            }
+            .start-photo {
+                width: 200px;
+                height: 200px;
+            }
+            .orbit-ring {
+                width: 260px;
+                height: 260px;
+                top: -30px;
+                left: -30px;
+            }
+            .start-btn {
+                padding: 18px 60px;
+                font-size: 1.5em;
+            }
+            .menu-header h1 {
+                font-size: 1.6em;
+            }
+            .games-grid {
+                grid-template-columns: 1fr;
+            }
+            .catch-area {
+                height: 400px;
+            }
+            .puzzle-tile {
+                font-size: 1.3em;
+            }
+            .memory-card .card-front,
+            .memory-card .card-back {
+                font-size: 1.4em;
+            }
+        }
+        
+         ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #ff6b9d, #c44dff);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+    <button class="sound-toggle" id="soundToggle" onclick="toggleSound()">🔊</button>
+    <div class="combo-display" id="comboDisplay"></div>
+
+    <!-- ===== شاشة البداية ===== -->
+    <div id="startScreen">
+        <div class="start-photo-wrap">
+            <div class="orbit-ring"></div>
+            <div class="start-photo">
+                <!-- 👇 هنا صورة سارة - احفظي الصورة باسم sara.jpg بجانب الملف -->
+                <img src="Sara.jpg/Screenshot_٢٠٢٦٠٦١٨-١٧١٧١٣.jpg" alt="سارة وائل عبد العزيز" onerror="this.style.display='none'; this.parentElement.innerHTML='👸';">
+            </div>
+        </div>
+        <h1 class="start-title">سارة وائل عبد العزيز</h1>
+        <p class="start-subtitle">🌟 لعبة ممتعة بـ 200 مرحلة لكل لعبة 🌟</p>
+        <button class="start-btn" onclick="showGamesMenu()">🚀 البدء</button>
+    </div>
+
+    <!-- ===== قائمة الألعاب ===== -->
+    <div id="gamesMenu">
+        <button class="back-home-btn" onclick="goToStart()">🏠 الرئيسية</button>
+        <div class="menu-header">
+            <h1>🎯 اختاري لعبتك</h1>
+            <p>كل لعبة فيها 200 مرحلة مختلفة!</p>
+        </div>
+        <div class="games-grid">
+            <div class="game-card card-memory" onclick="showLevelSelect('memory')">
+                <span class="game-icon">🧠</span>
+                <h3>لعبة الذاكرة</h3>
+                <p>اقلبي البطاقات وطابقي الأزواج</p>
+                <div class="game-progress">
+                    <div class="game-progress-fill" id="prog-memory" style="width:0%"></div>
+                </div>
+                <div class="game-level-text" id="lvl-memory">المرحلة 1 / 200</div>
+            </div>
+            <div class="game-card card-quiz" onclick="showLevelSelect('quiz')">
+                <span class="game-icon">🎯</span>
+                <h3>لعبة الأسئلة</h3>
+                <p>أجيبي على 200 سؤال متنوع</p>
+                <div class="game-progress">
+                    <div class="game-progress-fill" id="prog-quiz" style="width:0%"></div>
+                </div>
+                <div class="game-level-text" id="lvl-quiz">السؤال 1 / 200</div>
+            </div>
+            <div class="game-card card-puzzle" onclick="showLevelSelect('puzzle')">
+                <span class="game-icon">🧩</span>
+                <h3>لعبة الأرقام</h3>
+                <p>رتبي الأرقام بالترتيب الصحيح</p>
+                <div class="game-progress">
+                    <div class="game-progress-fill" id="prog-puzzle" style="width:0%"></div>
+                </div>
+                <div class="game-level-text" id="lvl-puzzle">المرحلة 1 / 200</div>
+            </div>
+            <div class="game-card card-catch" onclick="showLevelSelect('catch')">
+                <span class="game-icon">🌟</span>
+                <h3>التقاط النجوم</h3>
+                <p>التقطي النجوم وتجنبي القنابل</p>
+                <div class="game-progress">
+                    <div class="game-progress-fill" id="prog-catch" style="width:0%"></div>
+                </div>
+                <div class="game-level-text" id="lvl-catch">المرحلة 1 / 200</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== اختيار المرحلة ===== -->
+    <div class="game-screen" id="levelSelectScreen">
+        <div class="game-top-bar">
+            <button class="action-btn" onclick="goToGamesMenu()"> الألعاب</button>
+            <div class="stat-box level" id="levelSelectTitle">اختر المرحلة</div>
+        </div>
+        <div class="game-info" id="levelSelectInfo">اضغطي على المرحلة للبدء</div>
+        <div class="level-select-grid" id="levelSelectGrid"></div>
+    </div>
+
+    <!-- ===== لعبة الذاكرة ===== -->
+    <div class="game-screen" id="memoryScreen">
+        <div class="game-top-bar">
+            <button class="action-btn" onclick="goToGamesMenu()">🏠 القائمة</button>
+            <div class="stat-box level"> مرحلة <span id="memoryLevel">1</span></div>
+            <div class="stat-box score">⭐ <span id="memoryScore">0</span></div>
+            <div class="stat-box timer">⏱️ <span id="memoryTimer">0</span></div>
+        </div>
+        <div class="game-info" id="memoryInfo">اقلبي البطاقات وطابقي الأزواج!</div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="memoryProgress" style="width:0%"></div>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+    </div>
+
+    <!-- ===== لعبة الأسئلة ===== -->
+    <div class="game-screen" id="quizScreen">
+        <div class="game-top-bar">
+            <button class="action-btn" onclick="goToGamesMenu()">🏠 القائمة</button>
+            <div class="stat-box level"> سؤال <span id="quizLevel">1</span></div>
+            <div class="stat-box score">⭐ <span id="quizScore">0</span></div>
+        </div>
+        <div class="quiz-container" id="quizContainer"></div>
+    </div>
+
+    <!-- ===== لعبة الأرقام ===== -->
+    <div class="game-screen" id="puzzleScreen">
+        <div class="game-top-bar">
+            <button class="action-btn" onclick="goToGamesMenu()">🏠 القائمة</button>
+            <div class="stat-box level">📍 مرحلة <span id="puzzleLevel">1</span></div>
+            <div class="stat-box score">🔄 <span id="puzzleMoves">0</span> حركة</div>
+            <div class="stat-box timer">⏱️ <span id="puzzleTimer">0</span></div>
+        </div>
+        <div class="game-info" id="puzzleInfo">🧩 رتبي الأرقام بالترتيب!</div>
+        <div class="puzzle-grid" id="puzzleGrid"></div>
+    </div>
+
+    <!-- ===== لعبة التقاط النجوم ===== -->
+    <div class="game-screen" id="catchScreen">
+        <div class="game-top-bar">
+            <button class="action-btn" onclick="goToGamesMenu()">🏠 القائمة</button>
+            <div class="stat-box level"> مرحلة <span id="catchLevel">1</span></div>
+            <div class="stat-box score">⭐ <span id="catchScore">0</span>/<span id="catchTarget">10</span></div>
+            <div class="stat-box timer">⏱️ <span id="catchTimer">30</span></div>
+        </div>
+        <div class="game-info" id="catchInfo">🌟 التقطي النجوم وتجنبي القنابل!</div>
+        <div class="catch-area" id="catchArea"></div>
+    </div>
+
+    <!-- ===== شاشة الفوز ===== -->
+    <div class="win-overlay" id="winOverlay">
+        <div class="win-content">
+            <div class="win-emoji" id="winEmoji">🏆</div>
+            <div class="win-text" id="winText">أحسنتِ يا سارة!</div>
+            <div class="win-score" id="winScore"></div>
+            <div class="win-stars" id="winStars"></div>
+            <button class="win-btn primary" id="winNextBtn" onclick="nextLevel()">▶️ المرحلة التالية</button>
+            <button class="win-btn secondary" onclick="restartCurrent()">🔄 إعادة</button>
+            <button class="win-btn tertiary" onclick="goToGamesMenu()">🏠 القائمة</button>
+        </div>
+    </div>
+
+    <script>
+        // ===== الصوت =====
+        let soundEnabled = true;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+
+        function playTone(freq, duration, type = 'sine', volume = 0.25) {
+            if (!soundEnabled) return;
+            initAudio();
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {}
+        }
+
+        function playClick() {
+            playTone(800, 0.08, 'sine', 0.15);
+        }
+
+        function playMatch() {
+            playTone(523, 0.12, 'sine', 0.25);
+            setTimeout(() => playTone(659, 0.12, 'sine', 0.25), 80);
+            setTimeout(() => playTone(784, 0.15, 'sine', 0.25), 160);
+        }
+
+        function playWrong() {
+            playTone(200, 0.25, 'sawtooth', 0.15);
+        }
+
+        function playWin() {
+            [523, 659, 784, 1047].forEach((f, i) => setTimeout(() => playTone(f, 0.25, 'sine', 0.25), i * 120));
+        }
+
+        function playCatch() {
+            playTone(1047, 0.08, 'sine', 0.2);
+        }
+
+        function playBomb() {
+            playTone(100, 0.3, 'sawtooth', 0.25);
+        }
+
+        function playFlip() {
+            playTone(600, 0.06, 'sine', 0.12);
+        }
+
+        function playSlide() {
+            playTone(400, 0.08, 'triangle', 0.15);
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundToggle').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        // ===== الجسيمات =====
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.4;
+                this.speedY = (Math.random() - 0.5) * 0.4;
+                this.opacity = Math.random() * 0.4 + 0.1;
+                this.color = ['#ffd700', '#ff6b9d', '#c44dff', '#4facfe', '#43e97b'][Math.floor(Math.random() * 5)];
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) this.reset();
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+        for (let i = 0; i < 50; i++) particles.push(new Particle());
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===== كونفيتي =====
+        function launchConfetti() {
+            const colors = ['#ffd700', '#ff6b9d', '#c44dff', '#4facfe', '#43e97b', '#f5576c'];
+            for (let i = 0; i < 60; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.width = (Math.random() * 8 + 4) + 'px';
+                piece.style.height = (Math.random() * 8 + 4) + 'px';
+                piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                piece.style.animationDelay = (Math.random() * 0.5) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 4000);
+            }
+        }
+
+        // ===== كومبو =====
+        function showCombo(text) {
+            const el = document.getElementById('comboDisplay');
+            el.textContent = text;
+            el.classList.remove('show');
+            void el.offsetWidth;
+            el.classList.add('show');
+        }
+
+        // ===== حفظ التقدم =====
+        const TOTAL_LEVELS = 200;
+        let progress = {
+            memory: parseInt(localStorage.getItem('sara_memory') || '1'),
+            quiz: parseInt(localStorage.getItem('sara_quiz') || '1'),
+            puzzle: parseInt(localStorage.getItem('sara_puzzle') || '1'),
+            catch: parseInt(localStorage.getItem('sara_catch') || '1')
+        };
+
+        function saveProgress(game) {
+            localStorage.setItem('sara_' + game, progress[game]);
+        }
+
+        function updateMenuProgress() {
+            ['memory', 'quiz', 'puzzle', 'catch'].forEach(game => {
+                const pct = ((progress[game] - 1) / TOTAL_LEVELS * 100);
+                const fill = document.getElementById('prog-' + game);
+                const txt = document.getElementById('lvl-' + game);
+                if (fill) fill.style.width = pct + '%';
+                if (txt) txt.textContent = `المرحلة ${progress[game]} / ${TOTAL_LEVELS}`;
+            });
+        }
+
+        // ===== التنقل =====
+        function showGamesMenu() {
+            playClick();
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gamesMenu').style.display = 'block';
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('winOverlay').classList.remove('active');
+            updateMenuProgress();
+        }
+
+        function goToStart() {
+            playClick();
+            document.getElementById('gamesMenu').style.display = 'none';
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('startScreen').style.display = 'flex';
+        }
+
+        function goToGamesMenu() {
+            playClick();
+            document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('gamesMenu').style.display = 'block';
+            document.getElementById('winOverlay').classList.remove('active');
+            clearInterval(window.gameTimer);
+            clearInterval(window.catchInterval);
+            updateMenuProgress();
+        }
+
+        function showLevelSelect(game) {
+            playClick();
+            document.getElementById('gamesMenu').style.display = 'none';
+            document.getElementById('levelSelectScreen').classList.add('active');
+            const titles = {
+                memory: '🧠 لعبة الذاكرة',
+                quiz: '🎯 لعبة الأسئلة',
+                puzzle: '🧩 لعبة الأرقام',
+                catch: '🌟 التقاط النجوم'
+            };
+            document.getElementById('levelSelectTitle').textContent = titles[game];
+            const grid = document.getElementById('levelSelectGrid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= TOTAL_LEVELS; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'level-btn';
+                btn.textContent = i;
+                if (i < progress[game]) btn.classList.add('completed');
+                else if (i === progress[game]) btn.classList.add('current');
+                else btn.classList.add('locked');
+                if (i <= progress[game]) btn.addEventListener('click', () => {
+                    playClick();
+                    startGameLevel(game, i);
+                });
+                grid.appendChild(btn);
+            }
+        }
+
+        let currentGame = '';
+        let currentLevel = 1;
+
+        function startGameLevel(game, level) {
+            currentGame = game;
+            currentLevel = level;
+            document.getElementById('levelSelectScreen').classList.remove('active');
+            if (game === 'memory') {
+                document.getElementById('memoryScreen').classList.add('active');
+                initMemory(level);
+            }
+            if (game === 'quiz') {
+                document.getElementById('quizScreen').classList.add('active');
+                initQuiz(level);
+            }
+            if (game === 'puzzle') {
+                document.getElementById('puzzleScreen').classList.add('active');
+                initPuzzle(level);
+            }
+            if (game === 'catch') {
+                document.getElementById('catchScreen').classList.add('active');
+                initCatch(level);
+            }
+        }
+
+        function restartCurrent() {
+            document.getElementById('winOverlay').classList.remove('active');
+            startGameLevel(currentGame, currentLevel);
+        }
+
+        function nextLevel() {
+            document.getElementById('winOverlay').classList.remove('active');
+            if (currentLevel < TOTAL_LEVELS) startGameLevel(currentGame, currentLevel + 1);
+            else showGamesMenu();
+        }
+
+        // ===== لعبة الذاكرة =====
+        const allMemoryEmojis = ['', '🦋', '🌺', '', '💎', '🌙', '⭐', '🌈', '🍭', '🎈', '🐱', '🐶', '', '🐼', '🐨', '', '🦊', '🐸', '', '🐔', '🍎', '🍓', '🍑', '', '🍉', '🍌', '', '🥝', '🍊', '', '🎨', '🎭', '', '🎠', '🎡', '', '🚀', '🛸', '', '🌟', '💫', '✨', '🔮', '🎁', '🎂', '🍰', '🍫', '🍬', '', '🍪', '🍕', '', '🌮', '', '🍝', '🥗', '', '🍣', '👑', '', '💎', '👜', '🎩', '👒', '💄', '', '☂️', '⌚', '', '💻', '🎮', '', '🏆', '🥇', '', '🥉', '⚽', '', '⚾', '🎾', '', '🏉', '🏓', '🏸', '🎣', '🎤', '🎧', '🎬'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let matchedPairs = 0;
+        let totalPairs = 0;
+        let memoryScore = 0;
+        let memoryTime = 0;
+        let memoryLocked = false;
+
+        function getMemoryConfig(level) {
+            if (level <= 30) return {
+                pairs: 6,
+                cols: 4,
+                time: 60
+            };
+            if (level <= 70) return {
+                pairs: 8,
+                cols: 4,
+                time: 50
+            };
+            if (level <= 120) return {
+                pairs: 10,
+                cols: 5,
+                time: 45
+            };
+            if (level <= 170) return {
+                pairs: 12,
+                cols: 6,
+                time: 40
+            };
+            return {
+                pairs: 15,
+                cols: 6,
+                time: 35
+            };
+        }
+
+        function initMemory(level) {
+            const config = getMemoryConfig(level);
+            memoryScore = 0;
+            memoryTime = 0;
+            matchedPairs = 0;
+            totalPairs = config.pairs;
+            flippedCards = [];
+            memoryLocked = false;
+            document.getElementById('memoryLevel').textContent = level;
+            document.getElementById('memoryScore').textContent = '0';
+            document.getElementById('memoryTimer').textContent = config.time;
+            document.getElementById('memoryProgress').style.width = '0%';
+            document.getElementById('memoryInfo').textContent = `المرحلة ${level} - طابقي ${config.pairs} أزواج!`;
+            const shuffledEmojis = [...allMemoryEmojis].sort(() => Math.random() - 0.5);
+            const selectedEmojis = shuffledEmojis.slice(0, config.pairs);
+            const cardEmojis = [...selectedEmojis, ...selectedEmojis].sort(() => Math.random() - 0.5);
+            memoryCards = cardEmojis;
+            const grid = document.getElementById('memoryGrid');
+            grid.innerHTML = '';
+            grid.style.gridTemplateColumns = `repeat(${config.cols}, 1fr)`;
+            grid.style.maxWidth = (config.cols * 80) + 'px';
+            cardEmojis.forEach((emoji, i) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.dataset.index = i;
+                card.innerHTML = `<div class="card-front">❓</div><div class="card-back">${emoji}</div>`;
+                card.addEventListener('click', () => flipCard(card, i));
+                grid.appendChild(card);
+            });
+            clearInterval(window.gameTimer);
+            let timeLeft = config.time;
+            window.gameTimer = setInterval(() => {
+                timeLeft--;
+                document.getElementById('memoryTimer').textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(window.gameTimer);
+                    showLose('⏰', 'انتهى الوقت!', 'حاولي مرة أخرى');
+                }
+            }, 1000);
+        }
+
+        function flipCard(card, index) {
+            if (memoryLocked || card.classList.contains('flipped') || card.classList.contains('matched')) return;
+            playFlip();
+            card.classList.add('flipped');
+            flippedCards.push({
+                card,
+                index
+            });
+            if (flippedCards.length === 2) {
+                memoryLocked = true;
+                const [a, b] = flippedCards;
+                if (memoryCards[a.index] === memoryCards[b.index]) {
+                    setTimeout(() => {
+                        a.card.classList.add('matched');
+                        b.card.classList.add('matched');
+                        playMatch();
+                        matchedPairs++;
+                        memoryScore += 100;
+                        document.getElementById('memoryScore').textContent = memoryScore;
+                        document.getElementById('memoryProgress').style.width = (matchedPairs / totalPairs * 100) + '%';
+                        showCombo('✨ ممتاز! +100');
+                        flippedCards = [];
+                        memoryLocked = false;
+                        if (matchedPairs === totalPairs) {
+                            clearInterval(window.gameTimer);
+                            setTimeout(() => showWin('', 'أحسنتِ يا سارة! الذاكرة قوية!', memoryScore + ' نقطة', 3), 500);
+                        }
+                    }, 500);
+                } else {
+                    setTimeout(() => {
+                        a.card.classList.remove('flipped');
+                        b.card.classList.remove('flipped');
+                        playWrong();
+                        flippedCards = [];
+                        memoryLocked = false;
+                    }, 800);
+                }
+            }
+        }
+
+        // ===== لعبة الأسئلة =====
+        const quizQuestions = [{
+            q: 'ما هي عاصمة مصر؟',
+            o: ['القاهرة', 'الإسكندرية', 'الجيزة', 'أسوان'],
+            c: 0
+        }, {
+            q: 'كم عدد ألوان قوس قزح؟',
+            o: ['5', '6', '7', '8'],
+            c: 2
+        }, {
+            q: 'ما هو أكبر كوكب في المجموعة الشمسية؟',
+            o: ['الأرض', 'المشتري', 'زحل', 'المريخ'],
+            c: 1
+        }, {
+            q: 'كم عدد أيام السنة العادية؟',
+            o: ['360', '364', '365', '366'],
+            c: 2
+        }, {
+            q: 'ما هي اللغة الأكثر تحدثاً في العالم؟',
+            o: ['الإنجليزية', 'الصينية', 'العربية', 'الإسبانية'],
+            c: 1
+        }, {
+            q: 'ما هو الحيوان الأسرع في العالم؟',
+            o: ['الأسد', 'النمر', 'الفهد', 'الحصان'],
+            c: 2
+        }, {
+            q: 'كم عدد أركان الإسلام؟',
+            o: ['3', '4', '5', '6'],
+            c: 2
+        }, {
+            q: 'ما هي أصغر قارة في العالم؟',
+            o: ['أوروبا', 'أستراليا', 'أفريقيا', 'آسيا'],
+            c: 1
+        }, {
+            q: 'ما هو العنصر الكيميائي رمزه O؟',
+            o: ['الذهب', 'الأكسجين', 'الفضة', 'الحديد'],
+            c: 1
+        }, {
+            q: 'كم عدد فصول السنة؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة السعودية؟',
+            o: ['جدة', 'الرياض', 'مكة', 'المدينة'],
+            c: 1
+        }, {
+            q: 'كم عدد أصابع اليد الواحدة؟',
+            o: ['4', '5', '6', '3'],
+            c: 1
+        }, {
+            q: 'ما هو لون السماء في يوم صافٍ؟',
+            o: ['أخضر', 'أزرق', 'أحمر', 'أصفر'],
+            c: 1
+        }, {
+            q: 'كم عدد أرجل العنكبوت؟',
+            o: ['6', '8', '10', '4'],
+            c: 1
+        }, {
+            q: 'ما هي أكبر دولة في العالم مساحة؟',
+            o: ['الصين', 'الولايات المتحدة', 'روسيا', 'كندا'],
+            c: 2
+        }, {
+            q: 'كم عدد سور القرآن الكريم؟',
+            o: ['100', '114', '120', '110'],
+            c: 1
+        }, {
+            q: 'ما هو أطول نهر في العالم؟',
+            o: ['النيل', 'الأمازون', 'المسيسيبي', 'اليانغتسي'],
+            c: 0
+        }, {
+            q: 'كم عدد الكواكب في المجموعة الشمسية؟',
+            o: ['7', '8', '9', '10'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة فرنسا؟',
+            o: ['لندن', 'باريس', 'برلين', 'مدريد'],
+            c: 1
+        }, {
+            q: 'ما هو الغاز الذي نتنفسه؟',
+            o: ['ثاني أكسيد الكربون', 'الأكسجين', 'النيتروجين', 'الهيدروجين'],
+            c: 1
+        }, {
+            q: 'كم عدد أيام الأسبوع؟',
+            o: ['5', '6', '7', '8'],
+            c: 2
+        }, {
+            q: 'ما هو الحيوان الذي يُلقب بسفينة الصحراء؟',
+            o: ['الحصان', 'الجمل', 'الفيل', 'الأسد'],
+            c: 1
+        }, {
+            q: 'ما هي عملة مصر؟',
+            o: ['الريال', 'الدرهم', 'الجنيه', 'الدينار'],
+            c: 2
+        }, {
+            q: 'كم عدد أضلاع المثلث؟',
+            o: ['2', '3', '4', '5'],
+            c: 1
+        }, {
+            q: 'ما هو أكبر محيط في العالم؟',
+            o: ['الأطلسي', 'الهندي', 'الهادئ', 'المتجمد'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة اليابان؟',
+            o: ['بكين', 'سيول', 'طوكيو', 'بانكوك'],
+            c: 2
+        }, {
+            q: 'كم عدد أركان الإيمان؟',
+            o: ['4', '5', '6', '7'],
+            c: 2
+        }, {
+            q: 'ما هو الطائر الذي لا يطير؟',
+            o: ['النسر', 'البطريق', 'الحمام', 'العصفور'],
+            c: 1
+        }, {
+            q: 'ما هي أكبر قارة في العالم؟',
+            o: ['أفريقيا', 'أوروبا', 'آسيا', 'أمريكا'],
+            c: 2
+        }, {
+            q: 'كم عدد أسنان الإنسان البالغ؟',
+            o: ['28', '30', '32', '34'],
+            c: 2
+        }, {
+            q: 'ما هو المعدن الأكثر وفرة في الأرض؟',
+            o: ['الذهب', 'الحديد', 'الفضة', 'النحاس'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة إيطاليا؟',
+            o: ['روما', 'ميلانو', 'نابولي', 'فلورنسا'],
+            c: 0
+        }, {
+            q: 'كم عدد حروف اللغة العربية؟',
+            o: ['26', '28', '30', '32'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة ألمانيا؟',
+            o: ['ميونخ', 'برلين', 'هامبورغ', 'فرانكفورت'],
+            c: 1
+        }, {
+            q: 'كم عدد ألوان علم مصر؟',
+            o: ['2', '3', '4', '5'],
+            c: 1
+        }, {
+            q: 'ما هو الكوكب الأحمر؟',
+            o: ['المشتري', 'زحل', 'المريخ', 'الزهرة'],
+            c: 2
+        }, {
+            q: 'ما هي أصغر دولة في العالم؟',
+            o: ['موناكو', 'الفاتيكان', 'سان مارينو', 'لوكسمبورغ'],
+            c: 1
+        }, {
+            q: 'كم عدد حواس الإنسان؟',
+            o: ['4', '5', '6', '7'],
+            c: 1
+        }, {
+            q: 'ما هو أكبر حيوان في العالم؟',
+            o: ['الفيل', 'الزرافة', 'الحوت الأزرق', 'الدينصور'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة بريطانيا؟',
+            o: ['مانشستر', 'لندن', 'ليفربول', 'برمنغهام'],
+            c: 1
+        }, {
+            q: 'كم عدد أشهر السنة؟',
+            o: ['10', '11', '12', '13'],
+            c: 2
+        }, {
+            q: 'ما هو لون دم الإنسان؟',
+            o: ['أزرق', 'أحمر', 'أخضر', 'أصفر'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة إسبانيا؟',
+            o: ['برشلونة', 'مدريد', 'فالنسيا', 'إشبيلية'],
+            c: 1
+        }, {
+            q: 'كم عدد أجنحة الفراشة؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هو أصلب معدن في العالم؟',
+            o: ['الحديد', 'الذهب', 'الألماس', 'البلاتين'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة تركيا؟',
+            o: ['إسطنبول', 'أنقرة', 'إزمير', 'أنطاليا'],
+            c: 1
+        }, {
+            q: 'ما هو أكبر صحراء في العالم؟',
+            o: ['الربع الخالي', 'الصحراء الكبرى', 'صحراء جوبي', 'صحراء كالاهاري'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة روسيا؟',
+            o: ['سانت بطرسبرغ', 'موسكو', 'كييف', 'مينسك'],
+            c: 1
+        }, {
+            q: 'كم عدد أرجل النملة؟',
+            o: ['4', '6', '8', '10'],
+            c: 1
+        }, {
+            q: 'ما هو لون أوراق الشجر في الربيع؟',
+            o: ['أصفر', 'أحمر', 'أخضر', 'بني'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة الهند؟',
+            o: ['مومباي', 'نيودلهي', 'كولكاتا', 'تشيناي'],
+            c: 1
+        }, {
+            q: 'كم عدد أضلاع المربع؟',
+            o: ['3', '4', '5', '6'],
+            c: 1
+        }, {
+            q: 'ما هو الحيوان الوطني للصين؟',
+            o: ['النمر', 'الأسد', 'الباندا', 'التنين'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة البرازيل؟',
+            o: ['ريو دي جانيرو', 'ساو باولو', 'برازيليا', 'سلفادور'],
+            c: 2
+        }, {
+            q: 'كم عدد الكلى في جسم الإنسان؟',
+            o: ['1', '2', '3', '4'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة كندا؟',
+            o: ['تورنتو', 'فانكوفر', 'أوتاوا', 'مونتريال'],
+            c: 2
+        }, {
+            q: 'ما هو أطول جبل في العالم؟',
+            o: ['كليمنجارو', 'إيفرست', 'الألب', 'الأنديز'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة أستراليا؟',
+            o: ['سيدني', 'ملبورن', 'كانبرا', 'بريزبن'],
+            c: 2
+        }, {
+            q: 'كم عدد أرجل الكلب؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هو لون البحر عادةً؟',
+            o: ['أخضر', 'أزرق', 'أصفر', 'أحمر'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة الأرجنتين؟',
+            o: ['بوينس آيرس', 'سانتياغو', 'ليما', 'بوغوتا'],
+            c: 0
+        }, {
+            q: 'كم عدد أذني الأرنب؟',
+            o: ['1', '2', '3', '4'],
+            c: 1
+        }, {
+            q: 'ما هو لون الموز الناضج؟',
+            o: ['أخضر', 'أصفر', 'أحمر', 'برتقالي'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة المكسيك؟',
+            o: ['مكسيكو سيتي', 'غوادالاخارا', 'مونتيري', 'كانكون'],
+            c: 0
+        }, {
+            q: 'ما هو لون التفاح الأخضر؟',
+            o: ['أحمر', 'أصفر', 'أخضر', 'برتقالي'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة اليونان؟',
+            o: ['أثينا', 'إسطنبول', 'روما', 'باريس'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل السلحفاة؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هو لون البرتقال؟',
+            o: ['أصفر', 'أحمر', 'برتقالي', 'أخضر'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة النمسا؟',
+            o: ['فيينا', 'زيورخ', 'برلين', 'براغ'],
+            c: 0
+        }, {
+            q: 'ما هو لون الفراولة؟',
+            o: ['أصفر', 'أحمر', 'أخضر', 'برتقالي'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة بلجيكا؟',
+            o: ['بروكسل', 'أمستردام', 'لوكسمبورغ', 'باريس'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الحصان؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة هولندا؟',
+            o: ['أمستردام', 'روتردام', 'لاهاي', 'أوترخت'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الدجاجة؟',
+            o: ['1', '2', '3', '4'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة البرتغال؟',
+            o: ['لشبونة', 'بورتو', 'مدريد', 'برشلونة'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الضفدع؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة السويد؟',
+            o: ['ستوكهولم', 'أوسلو', 'كوبنهاغن', 'هلسنكي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل السلطعون؟',
+            o: ['6', '8', '10', '12'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة النرويج؟',
+            o: ['أوسلو', 'ستوكهولم', 'كوبنهاغن', 'هلسنكي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الأخطبوط؟',
+            o: ['6', '8', '10', '12'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة الدنمارك؟',
+            o: ['كوبنهاغن', 'أوسلو', 'ستوكهولم', 'هلسنكي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل النجمة البحرية؟',
+            o: ['3', '4', '5', '6'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة فنلندا؟',
+            o: ['هلسنكي', 'ستوكهولم', 'أوسلو', 'كوبنهاغن'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بولندا؟',
+            o: ['وارسو', 'كراكوف', 'غدانسك', 'بوزنان'],
+            c: 0
+        }, {
+            q: 'كم عدد قلوب الأخطبوط؟',
+            o: ['1', '2', '3', '4'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة التشيك؟',
+            o: ['براغ', 'برنو', 'أوسترافا', 'بلزن'],
+            c: 0
+        }, {
+            q: 'كم عدد أجنحة النحلة؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة المجر؟',
+            o: ['بودابست', 'فيينا', 'براغ', 'وارسو'],
+            c: 0
+        }, {
+            q: 'كم عدد أجنحة الذبابة؟',
+            o: ['1', '2', '4', '6'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة رومانيا؟',
+            o: ['بوخارست', 'صوفيا', 'بلغراد', 'أثينا'],
+            c: 0
+        }, {
+            q: 'كم عدد أجنحة الفراشة؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة بلغاريا؟',
+            o: ['صوفيا', 'بوخارست', 'بلغراد', 'أثينا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الجراد؟',
+            o: ['4', '6', '8', '10'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة صربيا؟',
+            o: ['بلغراد', 'صوفيا', 'بوخارست', 'أثينا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل العقرب؟',
+            o: ['6', '8', '10', '12'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة كرواتيا؟',
+            o: ['زغرب', 'بلغراد', 'صوفيا', 'بوخارست'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل النمل الأبيض؟',
+            o: ['4', '6', '8', '10'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة سلوفاكيا؟',
+            o: ['براتيسلافا', 'براغ', 'بودابست', 'وارسو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل اليرقة؟',
+            o: ['4', '6', 'أكثر من 6', '0'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة سلوفينيا؟',
+            o: ['ليوبليانا', 'زغرب', 'براتيسلافا', 'بودابست'],
+            c: 0
+        }, {
+            q: 'كم عدد عيون العنكبوت عادةً؟',
+            o: ['2', '4', '6', '8'],
+            c: 3
+        }, {
+            q: 'ما هي عاصمة ألبانيا؟',
+            o: ['تيرانا', 'صوفيا', 'بلغراد', 'أثينا'],
+            c: 0
+        }, {
+            q: 'كم عدد قرون الحلزون؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة مقدونيا الشمالية؟',
+            o: ['إسكوبية', 'تيرانا', 'صوفيا', 'بلغراد'],
+            c: 0
+        }, {
+            q: 'كم عدد أجنحة البعوضة؟',
+            o: ['1', '2', '4', '6'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة البوسنة؟',
+            o: ['سراييفو', 'بلغراد', 'زغرب', 'تيرانا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل اليعسوب؟',
+            o: ['4', '6', '8', '10'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة الجبل الأسود؟',
+            o: ['بودغوريتسا', 'سراييفو', 'بلغراد', 'تيرانا'],
+            c: 0
+        }, {
+            q: 'كم عدد أجنحة الخنفساء؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة لوكسمبورغ؟',
+            o: ['لوكسمبورغ', 'بروكسل', 'أمستردام', 'برن'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الصرصور؟',
+            o: ['4', '6', '8', '10'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة مالطا؟',
+            o: ['فاليتا', 'لوكسمبورغ', 'أندورا', 'موناكو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الذئب؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة أندورا؟',
+            o: ['أندورا لا فيلا', 'فاليتا', 'موناكو', 'سان مارينو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الثعلب؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة موناكو؟',
+            o: ['موناكو', 'أندورا', 'فاليتا', 'سان مارينو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الدب؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة سان مارينو؟',
+            o: ['سان مارينو', 'موناكو', 'أندورا', 'الفاتيكان'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الفيل؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة الفاتيكان؟',
+            o: ['الفاتيكان', 'روما', 'سان مارينو', 'موناكو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الزرافة؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة قبرص؟',
+            o: ['نيقوسيا', 'أثينا', 'أنقرة', 'بيروت'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل وحيد القرن؟',
+            o: ['2', '3', '4', '5'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة ماليزيا؟',
+            o: ['كوالالمبور', 'جاكرتا', 'بانكوك', 'هانوي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل فرس البحر؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة إندونيسيا؟',
+            o: ['جاكرتا', 'كوالالمبور', 'بانكوك', 'مانيلا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل قنديل البحر؟',
+            o: ['0', '4', '6', '8'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة تايلاند؟',
+            o: ['بانكوك', 'هانوي', 'مانيلا', 'جاكرتا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل نجمة البحر؟',
+            o: ['3', '4', '5', '6'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة الفلبين؟',
+            o: ['مانيلا', 'هانوي', 'بانكوك', 'جاكرتا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل السلحفاة البحرية؟',
+            o: ['2', '4', '6', '8'],
+            c: 1
+        }, {
+            q: 'ما هي عاصمة فيتنام؟',
+            o: ['هانوي', 'بانكوك', 'مانيلا', 'جاكرتا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سرطان البحر؟',
+            o: ['6', '8', '10', '12'],
+            c: 2
+        }, {
+            q: 'ما هي عاصمة كوريا الجنوبية؟',
+            o: ['سيول', 'بكين', 'طوكيو', 'بانكوك'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الحصان البحري؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة كوريا الشمالية؟',
+            o: ['بيونغيانغ', 'سيول', 'بكين', 'طوكيو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الدولفين؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة منغوليا؟',
+            o: ['أولان باتور', 'بكين', 'سيول', 'طوكيو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل الحوت؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة كازاخستان؟',
+            o: ['أستانا', 'موسكو', 'بكين', 'طوكيو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة القرش؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة أوزبكستان؟',
+            o: ['طشقند', 'أستانا', 'موسكو', 'بكين'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة المانتا؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة تركمانستان؟',
+            o: ['عشق آباد', 'طشقند', 'أستانا', 'موسكو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الراي؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة قيرغيزستان؟',
+            o: ['بيشكك', 'عشق آباد', 'طشقند', 'أستانا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة السلور؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة طاجيكستان؟',
+            o: ['دوشنبه', 'بيشكك', 'عشق آباد', 'طشقند'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة التونة؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة أفغانستان؟',
+            o: ['كابول', 'دوشنبه', 'بيشكك', 'عشق آباد'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة السلمون؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة باكستان؟',
+            o: ['إسلام آباد', 'كابول', 'دوشنبه', 'بيشكك'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة السردين؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بنغلاديش؟',
+            o: ['دكا', 'إسلام آباد', 'كابول', 'دوشنبه'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الأنشوجة؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة سريلانكا؟',
+            o: ['كولومبو', 'دكا', 'إسلام آباد', 'كابول'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الهلبوت؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة نيبال؟',
+            o: ['كاتماندو', 'كولومبو', 'دكا', 'إسلام آباد'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة القد؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بوتان؟',
+            o: ['ثيمفو', 'كاتماندو', 'كولومبو', 'دكا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الهادوك؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة المالديف؟',
+            o: ['ماليه', 'ثيمفو', 'كاتماندو', 'كولومبو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة البلطي؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة لاوس؟',
+            o: ['فيينتيان', 'ماليه', 'ثيمفو', 'كاتماندو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة كمبوديا؟',
+            o: ['بنوم بنه', 'فيينتيان', 'ماليه', 'ثيمفو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة موسى؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة ميانمار؟',
+            o: ['نايبيداو', 'بنوم بنه', 'فيينتيان', 'ماليه'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الفرخ؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بروناي؟',
+            o: ['بندر سري بكاوان', 'نايبيداو', 'بنوم بنه', 'فيينتيان'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة السلمون المرقط؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة تيمور الشرقية؟',
+            o: ['ديلي', 'بندر سري بكاوان', 'نايبيداو', 'بنوم بنه'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الرنجة؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بابوا غينيا الجديدة؟',
+            o: ['بورت مورسبي', 'ديلي', 'بندر سري بكاوان', 'نايبيداو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الماكريل؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة فيجي؟',
+            o: ['سوفا', 'بورت مورسبي', 'ديلي', 'بندر سري بكاوان'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الأنشوفة؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة ساموا؟',
+            o: ['أبيا', 'سوفا', 'بورت مورسبي', 'ديلي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الباكولا؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة تونغا؟',
+            o: ['نوكو ألوفا', 'أبيا', 'سوفا', 'بورت مورسبي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكاتلا؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة فانواتو؟',
+            o: ['بورت فيلا', 'نوكو ألوفا', 'أبيا', 'سوفا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الروهو؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جزر سليمان؟',
+            o: ['هونيارا', 'بورت فيلا', 'نوكو ألوفا', 'أبيا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة المريجور؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بالاو؟',
+            o: ['نغيرولمود', 'هونيارا', 'بورت فيلا', 'نوكو ألوفا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الباسا؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة ميكرونيزيا؟',
+            o: ['باليكير', 'نغيرولمود', 'هونيارا', 'بورت فيلا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة التيلابيا؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جزر مارشال؟',
+            o: ['ماجورو', 'باليكير', 'نغيرولمود', 'هونيارا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة البانجاسيوس؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة كيريباتي؟',
+            o: ['تاراوا', 'ماجورو', 'باليكير', 'نغيرولمود'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب العشبي؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة ناورو؟',
+            o: ['يارين', 'تاراوا', 'ماجورو', 'باليكير'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الفضي؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة توفالو؟',
+            o: ['فونافوتي', 'يارين', 'تاراوا', 'ماجورو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب العاشب؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جزر كوك؟',
+            o: ['أفاروا', 'فونافوتي', 'يارين', 'تاراوا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الشائع؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة نيوي؟',
+            o: ['الوفي', 'أفاروا', 'فونافوتي', 'يارين'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب المرآة؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة توكيلاو؟',
+            o: ['نونو أتو', 'الوفي', 'أفاروا', 'فونافوتي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الجلدي؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة واليس وفوتونا؟',
+            o: ['ماتا أوتو', 'نونو أتو', 'الوفي', 'أفاروا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الذهبي؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة ساموا الأمريكية؟',
+            o: ['باغو باغو', 'ماتا أوتو', 'نونو أتو', 'الوفي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الفضي الكبير؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة غوام؟',
+            o: ['هاغاتنا', 'باغو باغو', 'ماتا أوتو', 'نونو أتو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب العشبي الكبير؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جزر ماريانا الشمالية؟',
+            o: ['سايبان', 'هاغاتنا', 'باغو باغو', 'ماتا أوتو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الشائع الكبير؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بورتوريكو؟',
+            o: ['سان خوان', 'سايبان', 'هاغاتنا', 'باغو باغو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب المرآة الكبير؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جزر العذراء الأمريكية؟',
+            o: ['شارلوت أمالي', 'سان خوان', 'سايبان', 'هاغاتنا'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الجلدي الكبير؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جزر العذراء البريطانية؟',
+            o: ['رود تاون', 'شارلوت أمالي', 'سان خوان', 'سايبان'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الذهبي الكبير؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة أنغيلا؟',
+            o: ['ذا فالي', 'رود تاون', 'شارلوت أمالي', 'سان خوان'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الفضي الضخم؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة مونتسرات؟',
+            o: ['بلايموث', 'ذا فالي', 'رود تاون', 'شارلوت أمالي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب العشبي الضخم؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة سانت كيتس ونيفيس؟',
+            o: ['باستير', 'بلايموث', 'ذا فالي', 'رود تاون'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الشائع الضخم؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة أنتيغوا وبربودا؟',
+            o: ['سانت جونز', 'باستير', 'بلايموث', 'ذا فالي'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب المرآة الضخم؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة دومينيكا؟',
+            o: ['روسو', 'سانت جونز', 'باستير', 'بلايموث'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الجلدي الضخم؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة سانت لوسيا؟',
+            o: ['كاستري', 'روسو', 'سانت جونز', 'باستير'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الذهبي الضخم؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة سانت فينسنت والغرينادين؟',
+            o: ['كينغستاون', 'كاستري', 'روسو', 'سانت جونز'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الفضي العملاق؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة غرينادا؟',
+            o: ['سانت جورج', 'كينغستاون', 'كاستري', 'روسو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب العشبي العملاق؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة بربادوس؟',
+            o: ['بريدج تاون', 'سانت جورج', 'كينغستاون', 'كاستري'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الشائع العملاق؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة ترينيداد وتوباغو؟',
+            o: ['بورت أوف سبين', 'بريدج تاون', 'سانت جورج', 'كينغستاون'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب المرآة العملاق؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة باهاماس؟',
+            o: ['ناساو', 'بورت أوف سبين', 'بريدج تاون', 'سانت جورج'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الجلدي العملاق؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة كوبا؟',
+            o: ['هافانا', 'ناساو', 'بورت أوف سبين', 'بريدج تاون'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الذهبي العملاق؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جامايكا؟',
+            o: ['كينغستون', 'هافانا', 'ناساو', 'بورت أوف سبين'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب الفضي الهائل؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة هايتي؟',
+            o: ['بورت أو برانس', 'كينغستون', 'هافانا', 'ناساو'],
+            c: 0
+        }, {
+            q: 'كم عدد أرجل سمكة الكارب العشبي الهائل؟',
+            o: ['0', '2', '4', '6'],
+            c: 0
+        }, {
+            q: 'ما هي عاصمة جمهورية الدومينيكان؟',
+            o: ['سانتو دومينغو', 'بورت أو برانس', 'كينغستون', 'هافانا'],
+            c: 0
+        }, ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+        let currentQuizQuestions = [];
+
+        function initQuiz(level) {
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            document.getElementById('quizLevel').textContent = level;
+            document.getElementById('quizScore').textContent = '0';
+            const startIdx = ((level - 1) * 10) % quizQuestions.length;
+            currentQuizQuestions = [];
+            for (let i = 0; i < 10; i++) currentQuizQuestions.push(quizQuestions[(startIdx + i) % quizQuestions.length]);
+            currentQuizQuestions.sort(() => Math.random() - 0.5);
+            showQuizQuestion();
+        }
+
+        function showQuizQuestion() {
+            if (quizIndex >= 10) {
+                const stars = quizScore >= 900 ? 3 : quizScore >= 600 ? 2 : 1;
+                showWin('', 'أحسنتِ يا سارة!', quizScore + ' نقطة', stars);
+                return;
+            }
+            quizAnswered = false;
+            const q = currentQuizQuestions[quizIndex];
+            document.getElementById('quizLevel').textContent = currentLevel + ' - سؤال ' + (quizIndex + 1) + '/10';
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = `<div class="quiz-question-box"><h2>${q.q}</h2></div><div class="quiz-options">${q.o.map((opt, i) => `<button class="quiz-option" onclick="answerQuiz(${i})">${opt}</button>`).join('')}</div>`;
+}
+
+function answerQuiz(index) {
+  if (quizAnswered) return; quizAnswered = true;
+  const q = currentQuizQuestions[quizIndex]; const options = document.querySelectorAll('.quiz-option');
+  options.forEach(o => o.classList.add('disabled'));
+  if (index === q.c) { options[index].classList.add('correct'); playMatch(); quizScore += 100; showCombo('✅ صحيح! +100'); }
+  else { options[index].classList.add('wrong'); options[q.c].classList.add('correct'); playWrong(); showCombo('❌ خطأ!'); }
+  document.getElementById('quizScore').textContent = quizScore; quizIndex++; setTimeout(showQuizQuestion, 1500);
+}
+
+// ===== لعبة الأرقام =====
+let puzzleBoard = []; let puzzleSize = 3; let puzzleMoves = 0; let puzzleTime = 0; let puzzleTarget = [];
+
+function getPuzzleConfig(level) {
+  if (level <= 50) return { size: 3, maxMoves: 50, time: 120 };
+  if (level <= 120) return { size: 4, maxMoves: 80, time: 150 };
+  return { size: 5, maxMoves: 120, time: 180 };
+}
+
+function initPuzzle(level) {
+  const config = getPuzzleConfig(level); puzzleSize = config.size; puzzleMoves = 0; puzzleTime = 0;
+  document.getElementById('puzzleLevel').textContent = level;
+  document.getElementById('puzzleMoves').textContent = '0';
+  document.getElementById('puzzleTimer').textContent = config.time;
+  document.getElementById('puzzleInfo').textContent = `المرحلة ${level} - رتبي الأرقام من 1 إلى ${puzzleSize*puzzleSize-1}!`;
+  const total = puzzleSize * puzzleSize; puzzleBoard = [];
+  for (let i = 1; i < total; i++) puzzleBoard.push(i); puzzleBoard.push(0);
+  puzzleTarget = [...puzzleBoard];
+  let emptyIdx = total - 1; const shuffleMoves = 50 + level * 2;
+  for (let i = 0; i < shuffleMoves; i++) { const neighbors = getPuzzleNeighbors(emptyIdx, puzzleSize); const randNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)]; [puzzleBoard[emptyIdx], puzzleBoard[randNeighbor]] = [puzzleBoard[randNeighbor], puzzleBoard[emptyIdx]]; emptyIdx = randNeighbor; }
+  renderPuzzle();
+  clearInterval(window.gameTimer); let timeLeft = config.time;
+  window.gameTimer = setInterval(() => { timeLeft--; document.getElementById('puzzleTimer').textContent = timeLeft; if (timeLeft <= 0) { clearInterval(window.gameTimer); showLose('⏰', 'انتهى الوقت!', 'حاولي مرة أخرى'); } }, 1000);
+}
+
+function getPuzzleNeighbors(idx, size) {
+  const neighbors = []; const row = Math.floor(idx / size); const col = idx % size;
+  if (row > 0) neighbors.push(idx - size); if (row < size - 1) neighbors.push(idx + size);
+  if (col > 0) neighbors.push(idx - 1); if (col < size - 1) neighbors.push(idx + 1);
+  return neighbors;
+}
+
+function renderPuzzle() {
+  const grid = document.getElementById('puzzleGrid'); grid.innerHTML = '';
+  grid.style.gridTemplateColumns = `repeat(${puzzleSize}, 1fr)`; grid.style.maxWidth = (puzzleSize * 90) + 'px';
+  const colors = ['#667eea','#764ba2','#f093fb','#f5576c','#4facfe','#00f2fe','#43e97b','#38f9d7','#ffd700','#ff6b9d','#c44dff','#ff9a3c','#a8edea','#fed6e3','#d299c2','#fef9d7','#89f7fe','#66a6ff','#fddb92','#d1fdff','#9890e3','#b1f4cf','#ebc0fd','#d9ded8','#fbc2eb','#a6c1ee'];
+  puzzleBoard.forEach((num, i) => {
+    const tile = document.createElement('div'); tile.className = 'puzzle-tile' + (num === 0 ? ' empty' : '');
+    if (num !== 0) { const colorIdx = (num - 1) % colors.length; tile.style.background = `linear-gradient(135deg, ${colors[colorIdx]}, ${colors[(colorIdx+5)%colors.length]})`; tile.textContent = num; tile.addEventListener('click', () => movePuzzleTile(i)); }
+    grid.appendChild(tile);
+  });
+}
+
+function movePuzzleTile(index) {
+  const emptyIdx = puzzleBoard.indexOf(0); const neighbors = getPuzzleNeighbors(emptyIdx, puzzleSize);
+  if (neighbors.includes(index)) { playSlide(); [puzzleBoard[emptyIdx], puzzleBoard[index]] = [puzzleBoard[index], puzzleBoard[emptyIdx]]; puzzleMoves++; document.getElementById('puzzleMoves').textContent = puzzleMoves; renderPuzzle();
+    if (JSON.stringify(puzzleBoard) === JSON.stringify(puzzleTarget)) { clearInterval(window.gameTimer); setTimeout(() => { const stars = puzzleMoves <= 30 ? 3 : puzzleMoves <= 60 ? 2 : 1; showWin('🧩', 'حللتِ اللغز!', puzzleMoves + ' حركة', stars); }, 300); }
+  }
+}
+
+// ===== لعبة التقاط النجوم =====
+let catchScore = 0; let catchTime = 30; let catchTarget = 10; let catchSpawnRate = 800;
+
+function getCatchConfig(level) { const target = 8 + Math.floor(level / 10); const time = Math.max(15, 35 - Math.floor(level / 15)); const spawnRate = Math.max(300, 900 - level * 3); return { target, time, spawnRate }; }
+
+function initCatch(level) {
+  const config = getCatchConfig(level); catchScore = 0; catchTime = config.time; catchTarget = config.target; catchSpawnRate = config.spawnRate;
+  document.getElementById('catchLevel').textContent = level;
+  document.getElementById('catchScore').textContent = '0';
+  document.getElementById('catchTarget').textContent = config.target;
+  document.getElementById('catchTimer').textContent = config.time;
+  document.getElementById('catchInfo').textContent = `المرحلة ${level} - التقطي ${config.target} نجوم!`;
+  document.getElementById('catchArea').innerHTML = '';
+  clearInterval(window.gameTimer); clearInterval(window.catchInterval);
+  window.gameTimer = setInterval(() => { catchTime--; document.getElementById('catchTimer').textContent = catchTime; if (catchTime <= 0) { clearInterval(window.gameTimer); clearInterval(window.catchInterval); showLose('⏰', 'انتهى الوقت!', `حصلتِ على ${catchScore} من ${catchTarget}`); } }, 1000);
+  window.catchInterval = setInterval(spawnCatchItem, catchSpawnRate);
+}
+
+const catchEmojis = ['⭐','🌟','💫','✨','💎','🎀','','🏆','🌈','🦋'];
+
+function spawnCatchItem() {
+  const area = document.getElementById('catchArea'); if (!area) return;
+  const isBomb = Math.random() < 0.2; const item = document.createElement('div');
+  item.className = 'catch-item'; item.textContent = isBomb ? '' : catchEmojis[Math.floor(Math.random() * catchEmojis.length)];
+  item.style.left = (Math.random() * 85 + 5) + '%'; item.dataset.bomb = isBomb;
+  const duration = Math.random() * 2 + 2; item.style.animationDuration = duration + 's';
+  item.addEventListener('click', () => {
+    if (item.dataset.bomb === 'true') { playBomb(); catchScore = Math.max(0, catchScore - 3); showCombo('💥 -3'); }
+    else { playCatch(); catchScore++; showCombo('⭐ +1'); }
+    document.getElementById('catchScore').textContent = catchScore;
+    if (catchScore >= catchTarget) { clearInterval(window.gameTimer); clearInterval(window.catchInterval); setTimeout(() => showWin('🌟', 'أحسنتِ يا سارة!', catchScore + ' نجمة', 3), 300); }
+    item.style.transform = 'scale(1.5)'; item.style.opacity = '0'; setTimeout(() => { if (item.parentNode) item.remove(); }, 200);
+  });
+  area.appendChild(item); setTimeout(() => { if (item.parentNode) item.remove(); }, duration * 1000);
+}
+
+// ===== الفوز والخسارة =====
+function showWin(emoji, text, scoreVal, stars) {
+  playWin(); launchConfetti();
+  if (currentLevel >= progress[currentGame]) { progress[currentGame] = Math.min(TOTAL_LEVELS, currentLevel + 1); saveProgress(currentGame); }
+  document.getElementById('winEmoji').textContent = emoji;
+  document.getElementById('winText').textContent = text;
+  document.getElementById('winScore').textContent = scoreVal;
+  document.getElementById('winStars').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
+  const nextBtn = document.getElementById('winNextBtn');
+  if (currentLevel >= TOTAL_LEVELS) { nextBtn.textContent = '🎉 أكملتِ كل المراحل!'; nextBtn.onclick = goToGamesMenu; }
+  else { nextBtn.textContent = '▶️ المرحلة التالية'; nextBtn.onclick = nextLevel; }
+  document.getElementById('winOverlay').classList.add('active');
+}
+
+function showLose(emoji, text, subtext) {
+  document.getElementById('winEmoji').textContent = emoji;
+  document.getElementById('winText').textContent = text;
+  document.getElementById('winScore').textContent = subtext;
+  document.getElementById('winStars').textContent = '☆☆☆';
+  const nextBtn = document.getElementById('winNextBtn'); nextBtn.textContent = '🔄 إعادة المحاولة'; nextBtn.onclick = restartCurrent;
+  document.getElementById('winOverlay').classList.add('active');
+}
+
+updateMenuProgress();
+    </script>
+</body>
+
+</html>
